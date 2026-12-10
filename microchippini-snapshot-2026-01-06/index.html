@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+
+
+<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+
+
+
+
+
+
+
+<title>microchippini — manifesto</title>
+
+
+<style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: serif;
+      line-height: 1.6;
+    }
+
+    body {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .text-section {
+      flex: 1 1 70%;
+      padding: 2rem 2.5rem;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .sidebar {
+      flex: 0 0 30%;
+      max-width: 380px;
+      height: 100vh;
+      overflow-y: auto;
+      border-left: 1px solid #ccc;
+      padding: 2rem 1.5rem;
+      font-size: 0.9em;
+      line-height: 1.5;
+      background: #f9f9f9;
+      box-sizing: border-box;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar h3 {
+      position: sticky;
+      top: 0;
+      background: #f9f9f9;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      z-index: 10;
+    }
+
+    .book-cover {
+      float: right;
+      width: 200px;
+      margin: 1rem;
+      border: 1px solid #ccc;
+    }
+
+    h1, h2 {
+      font-family: 'Georgia', serif;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.4rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.3rem;
+      font-weight: normal;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+      text-align: justify;
+    }
+
+    .distributed-text {
+      display: flex;
+      align-items: stretch;
+      gap: 2rem;
+    }
+
+    .distributed-text img {
+      max-height: 333px;
+      height: auto;
+      width: auto;
+    }
+
+.distributed-text .text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 0.5rem; /* Optional: fine spacing control */
+}
+
+
+
+    .distributed-text .text p {
+      margin: 0;
+      text-align: justify;
+    }
+
+    .inference {
+      font-family: monospace;
+      background: rgba(0,0,0,0.05);
+      padding: 0 0.25em;
+      border-radius: 2px;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 2.5rem 0;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .divider .line {
+      display: block;
+    }
+
+    .divider.alt .stars {
+      display: flex;
+      justify-content: space-between;
+      max-width: 4em;
+      margin: 0 auto;
+    }
+
+    .footer-banner {
+      width: 100%;
+      background: #fefefe;
+      text-align: center;
+      padding: 4vh 0 6vh;
+    }
+
+    .footer-banner img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 2vh;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #222;
+    }
+
+    .footer-links a {
+      color: #222;
+      text-decoration: none;
+      border-bottom: 1px dotted #aaa;
+    }
+
+    .footer-links a:hover {
+      border-bottom: 1px solid #000;
+    }
+
+    .mini-audio-wrap {
+      font-size: 0.85rem;
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 5;
+      width: 100%;
+      max-width: 260px;
+      box-sizing: border-box;
+    }
+
+    .credit {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 4rem;
+      text-align: center;
+      z-index: 7;
+    }
+
+    .image-float-wrap {
+      float: right;
+      width: 280px;
+      margin: 0 0 0.4rem 0.6rem;
+      text-align: center;
+    }
+
+    .image-float-wrap img {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .image-float-wrap .caption {
+      display: block;
+      text-align: left;
+      font-style: italic;
+      font-size: 0.7em;
+      padding-top: 0.4em;
+    }
+
+    .offset-heading {
+  text-align: center;
+  margin-top: 6rem;     /* Increased space from snowflake/audio */
+  margin-bottom: 2rem;  /* A bit more gap before "Introduction" */
+  font-size: 2rem;
+  transform: none;      /* Optional: remove the sideways offset */
+}
+a {
+  text-decoration: none;
+}
+
+
+  </style>
+<style>/* Minimal responsive fallback: original external stylesheet is unavailable. */
+img,iframe{max-width:100%;} .section{overflow-wrap:break-word;} .sidebar{overflow-wrap:anywhere;} .section table{display:block;overflow-x:auto;} .distributed-text img{object-fit:contain;}
+@media(max-width:760px){.content-wrapper{display:block}.text-section{width:100%;padding:1rem}.sidebar{position:static;height:auto;max-width:none;width:100%;padding:1rem;border-left:0;border-top:1px solid #ccc}.mini-audio-wrap,.snowflake{position:static;transform:none;margin:.25rem auto}.offset-heading{margin-top:2rem}.image-float-wrap{max-width:45%}.distributed-text{flex-direction:column;gap:1rem}.footer-links{flex-wrap:wrap;gap:.5rem;padding:0 1rem}}
+</style></head>
+<body>
+
+
+
+
+<div class="content-wrapper">
+<div class="text-section">
+<div class="mini-audio-wrap">
+<audio controls="" preload="none" style="width: 100%;">
+<source src="base/playlist-merged.mp3" type="audio/mpeg"/>
+          Your browser does not support the audio element.
+        </audio>
+<div class="credit">
+          Suggested soundtrack: Battisti, Mogol – <i>Anima Latina</i><br/>
+<a href="https://www.youtube.com/playlist?list=PLrkYxtXa93ZJO7XcjtU6RMGUe98ecNH8r" rel="noopener noreferrer" target="_blank">
+            youtube.com/playlist?list=PLrk...
+          </a>
+</div>
+</div>
+<div class="snowflake">❄</div>
+<span class="image-float-wrap" style="width: 20%;">
+<img alt="" src="assets/chainsaw6.png"/>
+<span class="caption" style="font-size: 0.8em">Han B.-C., "The burnout society". Stanford Briefs, 2015. Cover by <a href="https://www.4eyesdesign.com/">4eyesdesign</a></span>
+</span>
+<h1 class="offset-heading">a manifesto on (neuro)endocrinology</h1>
+<div class="section">
+<h2>Introduction</h2>
+<p>
+    Here we present a practical, non-marketable therapy for hair loss. The observations presented here are the fruit of self-examination and rely on a hypothetical etiology, that constitutes the core contribution, since the therapy — a specific type of massage — originates its rationale developing from others' work on endothelial thinning<span class="inference">[7C, Ustener E. et al, 8L]</span> and dysbiosis; indeed, one of the first result of massaging may be draining sebum rather than revascularization.</p>
+<p>Results are commented <a href="https://www.reddit.com/r/tressless/comments/1mk1diu/regrowth_from_massage_update_and_integration/">here</a>, <a href="https://www.reddit.com/r/tressless/comments/1lsaau6/scalp_over_skull_massage_and_low_hanging_fruits/">here</a> and <a href="https://www.reddit.com/r/Hairloss/comments/1lvbcs6/new_shots_for_soks_therapy_scalp_over_skull/">here</a> for open discussion.<br/>
+    The concept of “<a href="https://www.slideshare.net/slideshow/tanning-and-plasticization/137372676">tanning</a> and thinning” as central balding factors is key to this exploration. It challenges the apparent opposition between sclerotization (hardening) and thinning. In reality, hardened material can easily look “deflated.” Dry, fibrotic tissue loses elasticity and, unlike a hydrated or living medium, can’t maintain cohesive volume. In this light, sclerotization reflects not reinforcement but loss of veicular function — and thinning becomes the consequent loss of regenerative potential.<br/>
+    Keep this in mind as who's writing emphasises on this <a href="https://it.wikipedia.org/wiki/Sclerotizzazione">false friend</a> and it gets to mean closure, not even thinning! But in general, a process of hardening should always pop up as a gateway to paralysis, <a href="https://www.youtube.com/watch?v=XPaszrb80uc"><i>hardness and strength are death’s companions</i></a>. So as a little gloss:
+    </p><ul>
+      Sclerotization: loss of fluidification or increase in tension.<br/>
+      Thinning: degrowth in biological tissue.<br/>
+    Thickness: swelling of tissue not prone to loss of elasticity.</ul>
+<p></p>
+<div class="divider">
+<hr style="width: 10%; border: none; border-top: 1px dotted #666; margin: 0.5rem auto;"/>
+</div>
+<p>
+    The report proposes a vascular–mechanical etiology for androgenetic alopecia (AGA as an umbrella condition), emphasizing endothelial motility loss and tissue stress as contributors to AR sensitivity and regenerative collapse. Based on self-observation and cross-domain evidence, we present "scalp over skull" massage as a non-pharmacological intervention capable of restoring perfusion, elasticity, and signaling readiness.<br/>
+    Rather than developing a new therapy, we reinterpret an old one—massage—through this lens. The technique, focused on "scalp over skull" motion, is grounded in observed effects on drainage and tissue softness.<br/>
+    Various non-pharmacological practices are already tested and recognized as effective in the real world, but the paradigm shift toward a purely non-medical approach is constructed and justified across this piece by extended references to different medical subfields, along with our philosophical take from Byung-Chul Han's The burnout society, which will constitute the sole direct quotations in the main text, for readability.<br/>
+    Quotes outside of the enumeration come from closed or introductive sources.
+  </p>
+<p>
+    Your author has only heard of Illich's <em>Medical Nemesis</em> and is only halfway through another critic of medical history, M. Van Der Meensche's <em>Bodies and Souls</em>, but the profession of the latter writer helps you understand our critical take: disease and solutions that may be deemed trivial, like strictly cosmetic surgery or hygiene in sensible places, underlie sometime-subjective vicious circles that the world is faster to cut at the symptom than to cure at the source. Emphasis on premature palliative care reflects the "positivation of the world [that] allows new forms of violence to emerge. They do not stem from the immunologically Other. Rather, they are immanent in the system itself" and reasonate with it.  Epidemics of the reason may as well be treated as social or normative problems.
+  </p>
+<p>
+    Our recall of current etiologies and presentation of an alternative aims at pinpointing the largest demographics that may benefit from a simple, "pro bono" method.
+  </p>
+</div>
+<div class="divider">
+  *<br/>
+<span class="inference">[()]</span><br/>
+  *
+</div>
+<div class="section">
+<h2>Dimension and methods</h2>
+<p>
+    This report is based on self-experimentation, with observations thus far limited to a single subject (the author). To approach generalizability, intersecting cross-demographic factors will be considered here. We depart from conventional etiologies of hair loss<span class="inference">[8I]</span>, which typically emphasize primarly follicular pathology. Vascular involvement is discussed in literature as perifollicular inflammation or ischemia, and a foundational reclassification is attempted.
+  </p>
+<p>
+    In this work, a <em>“vertical” differentiation</em> is proposed: alopecia may be interpreted as a form of endothelial deficiency (mechanical), rather than a disorder of the follicle. Supporting this, neurogenic skin inflammation has been shown to inhibit hair growth<span class="inference">[3B]</span>; male androgenetic alopecia is associated with increased arterial stiffness<span class="inference">[4A]</span>; and angiogenesis is required for normal follicle development in animal models<span class="inference">[4E]</span>. <br/>Dermatitis is a highly prevalent condition, with some analyses suggesting its global disease burden may approach that of chronic disorders such as diabetes<span class="inference">[3E]</span> (so all dermal layers are involved).
+  <br/>
+    A second vertical perspective centers on the role of tissue hormonal stress over metabolic oscillations or genetic deficiencies. The hypothalamic-pituitary-adrenal axis (HPA), as well as prolactin and catecholamines, are acknowledged as principal stress mediators, and stress is widely recognized as a major aggravating factor in hair loss<span class="inference">[3B]</span>. Hair follicles serve as a useful model for studying neuroendocrine-immune interactions in the context of stress.<br/>
+    Conventional treatments — such as minoxidil and finasteride — appear to function via vasodilatory and androgen-suppressing effects, reinforcing the importance of vascular and hormonal context<span class="inference">[4A]</span>.<br/></p>
+<p>
+    Scalp massage is reported to improve hair thickness and cutaneous softness by enhancing local blood flow, and mechanical forces such as stretching may influence gene expression relevant to hair and skin health<span class="inference">[3D]</span>. If such forces were shown to improve both relaxation in tissue and circulating signals, we would have a model parallel to the current pharmacological interventions.
+  </p>
+<p>
+    A third vertical axis considers the functional <b>role of hair</b> in human biology, especially in thermoregulation<span class="inference">[3C]</span> and specialized sensory input<span class="inference">[9D]</span>, with homeostatic stress system activity considered essential to follicular health<span class="inference">[Chrousos G. P.]</span>. Not circulatory support to the scalp, or hormonal distress from homeostasis whereas the centrality itself of the follicle and its holistic function as stress mediator. Stress-induced hyperactivity evidence would reinforce the relaxation pathway we envision and a connection between hair and general health is remarkably found in correlation with cardiovascular health (CVH)<span class="inference">[4B]</span>.<br/>
+    That would confirm general health urgency. The tendency to treat hair loss solely as a cosmetic concern may thus obscure underlying systemic dynamics <span class="inference">[3C]</span>.<br/>
+    These three verticals form a vascular triad model of sclerotization, cardiovascular burden and flow capacity: respectively mechanical, circulatory and sensorial shock.
+  </p>
+<div class="divider">
+<hr style="width: 10%; border: none; border-top: 1px dotted #666; margin: 0.5rem auto;"/>
+</div>
+<p>
+    The prevalence of hair loss among men is striking, as fewer than 15% escape some degree of baldness by the age of 70<span class="inference">[4A]</span>. In addition to treatments targeting specific pathways, such as testosterone modulation (Finasteride, Dutasteride), lifestyle and environmental factors—such as sleep quality<span class="inference">[3C, 6C]</span> or pollutants oxydation<span class="inference">[8L]</span> (and oxydative stress in general<span class="inference">[7F]</span> )—have been recognized as modifiable contributors, particularly when intervention occurs early in the disease course. <br/>
+    Notably, detachment of the arrector pili muscle predicts irreversible loss, underlining the importance of early intervention.
+  </p>
+<p>
+    Building on the earlier “stress” vertical, a further horizontal dimension is psychosomatic: the psychological and neurogenic aspects of hair loss are increasingly recognized. This perspective aligns with emerging psychotrichology, where hair serves as a model for understanding the physiological effects of stress<span class="inference">[3B]</span>. Even the challenge of reliably reproducing in vivo experimental results in hair research may be related to profound neuroimmunological effects of environmental stressors.<br/>
+    The evolutionary context of eso-socially patterned baldness<span class="inference">[9D]</span> adds to hair’s hormonal sensitivity, with follicles functioning both as hormone targets and as localized sources of hormones<span class="inference">[3B]</span>, as a "cosmetic" signal that goes beyond 'aesthetics'—indeed, sensation and self-manifestation of deeper states of health.<br/>
+    In the present work, we acknowledge these psychosomatic and sociological axes as possible co-factors. Baldness and boldness as an antinomy<span class="inference">[Florenskij P.A.]</span> may serve a clue into the sociosomatic deference of skin issues.
+  </p>
+<div class="divider">
+<hr style="width: 10%; border: none; border-top: 1px dotted #666; margin: 0.5rem auto;"/>
+</div>
+<p>
+    But we need to focus on objective, biological demographics, isolating two upstream, quantifiable features—follicular anchoring (FA) and androgen receptor (AR) sensitivity—as primary filters distinguishing populations most prone to androgenetic alopecia (AGA).
+  </p>
+<p>
+    Other environmental, social, inflammatory, and mechanical factors are thus best conceptualized as <em>co-factors</em>: they may accelerate or amplify AGA in individuals with the underlying demographic susceptibility (i.e., weak FA and/or heightened AR).
+  </p>
+<h3>Essential Logic: AGA Susceptibility Across Populations</h3>
+<p>Now for a brief exception to our readability-friendly quote policy:</p>
+<ul>
+<li>
+<strong>A)</strong> Caucasians tend to lose more hair<br/>
+      “Caucasians tend to lose the most hair. Additionally, West Asian (specifically Indian) people are likely to experience similar hair loss levels to Caucasians – followed by Afro-Caribbean people.<br/><br/>
+      The hair loss statistics of the Hispanic community are difficult to determine.”<span class="inference">[8B]</span>
+</li>
+<li>
+<strong>B)</strong> Africans have stronger follicular anchoring (FA) than Caucasians<br/>
+      “Most black patients tend to have thicker dermal tissue in their scalp.” <span class="inference">[8C]</span><br/>
+      “Previous studies suggest that the increased compact stratum corneum and thicker dermal sheaths with better-aligned collagen fibers and more abundant ground substances in African-descended patients contribute to increased resistance to FUE punches.” <span class="inference">[8D]</span><br/>
+      “Finally, other studies have suggested that there is a greater lipid content in black stratum corneum compared with white stratum corneum. This could account for the greater density of black stratum corneum, a conclusion supported by Weigand et al.” <span class="inference">[8E]</span>
+</li>
+<li>
+<strong>C)</strong> Caucasians exhibit intermediate androgen levels—higher than East Asians, lower than Sub-Saharan Africans<br/>
+      “Differential-K theory proposes that levels of androgen… differ across three large racial groups with Sub-Saharan Africans having the highest levels, East Asians the lowest, and Caucasians… being intermediate.”<br/>
+      “East Asians showed signs of the lowest androgen level for most indicators and were lower than Caucasians on all of them.” [Dutton E. et al]
+    </li>
+<li>
+<strong>D)</strong> FA × AR explains A<br/>
+      Caucasians are most AGA-prone because they combine (relatively) less robust follicular anchoring (B) with (relatively) higher androgen/AR sensitivity (C), resulting in the highest rates of hair loss (A).
+    </li>
+</ul>
+<div class="divider">
+<hr style="width: 10%; border: none; border-top: 1px dotted #666; margin: 0.5rem auto;"/>
+</div>
+<h3>Upstream Mapping</h3>
+<table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%; font-family: sans-serif; font-size: 0.95em; line-height: 1.5;">
+<caption style="caption-side: bottom; text-align: left; font-style: italic; font-size: 1em; padding-top: 1em;">
+    Androgen receptor signaling mediates miniaturization but is shaped by both genetic factors (AR gene variants) and environmental cues (stress, inflammation). Mechanical interventions (e.g., massage) have shown potential to influence the extracellular matrix (ECM) and local AR signaling <span style="font-size: 0.85em; color: #555;">[3D]</span>.<br/>
+    Accordingly, for early- and moderate-stage AGA, system-level, non-invasive interventions could be prioritized as exploratory therapy, while reserving pharmacological strategies for cases where follicular-level dysregulation persists despite upstream correction.
+  </caption>
+<thead style="background-color: #f2f2f2;">
+<tr>
+<th scope="col">Factor</th>
+<th scope="col">Disease Mechanism</th>
+<th scope="col">Population Impact</th>
+<th scope="col">Addressed by Pharmacology?</th>
+<th scope="col">Addressed by Massage?</th>
+<th scope="col">Intervention Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Androgen Receptor (AR) Overload / DHT</td>
+<td>DHT binds to AR, triggering <b>follicular miniaturization</b> and hair cycle shortening.<br/><span style="font-size: 0.85em; color: #555;">[8F, 8G]</span></td>
+<td>Primary driver in genetically susceptible males; frequency and severity highest in populations with high AR activity. (Shorter Cytosine-Adenine-Guanine repeats, DHT sensitivity)</td>
+<td>Yes (finasteride, dutasteride)<br/><span style="font-size: 0.85em; color: #555;">[5H, 8H, 8K]</span></td>
+<td>Indirect (massage may modulate AR via mechanotransduction and stress reduction)</td>
+<td>Pharma targets hormonal pathway; massage potentially co-modulates AR via tissue tension<br/><span style="font-size: 0.85em; color: #555;">[3D]</span></td>
+</tr>
+<tr>
+<td>FA thinning / ECM Sclerotization</td>
+<td>ECM breakdown, reduced stem cell support, loss of follicle stability, increased tissue stiffness and loss of elasticity. Aging and chronic microtrauma diminishing dermal thickness and subcutaneous cushioning.<br/><span style="font-size: 0.85em; color: #555;">[8F, Ustener E. et al]</span></td>
+<td>More severe and earlier in Western populations due to demographic FA vulnerability. Aging and chronic stress exacerbate loss of elasticity and anchoring</td>
+<td>Minoxidil partial (short-term vasodilation, keratinocyte proliferation to some extent<br/><span style="font-size: 0.85em; color: #555;">[1F, 4K]</span>)<br/>Fin/Dut may reverse DHT-induced skin thinning<br/><span style="font-size: 0.85em; color: #555;">[8F]</span>. "Hyperresponders" may indeed have this happening over time. (see .5 for pyroptosis and extreme dryness)</td>
+<td>Yes (improves ECM pliability, microcirculation, and elasticity)</td>
+<td>Massage restores elasticity and supports follicular architecture, counteracting sclerotization and anchoring loss</td>
+</tr>
+<tr>
+<td>Vascular-Inflammatory Burden</td>
+<td>Endothelial dysfunction, reduced scalp blood flow, and chronic inflammation create a feed-forward loop of follicular hypoxia, cytokine elevation, oxidative damage and fibrosis.<br/><span style="font-size: 0.85em; color: #555;">[4I, Ustener E. et al, 4J, 3F, 3G]</span></td>
+<td>Worsens with age, stress, comorbidities, and urban environmental load (see .3)</td>
+<td>Partial (keratinocyte proliferation, vasodilators, anti-inflammatories)<br/><span style="font-size: 0.85em; color: #555;">[4K]</span></td>
+<td>Yes (enhances perfusion, reduces inflammation and cortisol)</td>
+<td>Both pharmacology and massage improve circulatory stagnation waste</td>
+</tr>
+<tr>
+<td>Mechanical Scalp Tension</td>
+<td>Muscle tension and galea strain activate AR co-factors and physically compress follicles<br/><span style="font-size: 0.85em; color: #555;">[9G]</span></td>
+<td>Universal in AGA patterning<br/><span style="font-size: 0.85em; color: #555;">[7F]</span></td>
+<td>Experimental (e.g., botulinum toxin, NO)<br/><span style="font-size: 0.85em; color: #555;">[4F, 4G]</span></td>
+<td>Yes (reduces tension, resets strain fields)</td>
+<td>Massage is the most direct intervention for mechanical stress on the scalp fascia</td>
+</tr>
+<tr>
+<td>Calcium / Stem Cell Homeostasis</td>
+<td>Dysregulated Ca²⁺ flux impairs stem cell differentiation and anagen reentry<br/><span style="font-size: 0.85em; color: #555;">[9F]</span></td>
+<td>Not quantified</td>
+<td>To some extent <span style="font-size: 0.85em; color: #555;">[7F]</span></td>
+<td>Not quantified</td>
+<td>Not investigated</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="divider alt">
+<div class="line">
+<span>*</span>
+</div>
+<div class="line">
+<span class="inference">[()]</span><br/>
+</div>
+<div class="line stars">
+<span>*</span><span>*</span>
+</div>
+</div>
+<div class="section">
+<h2>Discussion</h2>
+<h3>.0 – A Flow Capacity Viewpoint</h3>
+<p>
+  Baldness can be viewed as a manifestation of systemic circulatory-orthostatic failure, not merely local follicular degeneration. Vascular insufficiency—or “dryness” defined as lack of nutrient flow—undermines follicular health.<br/>
+  The body’s reliance on water and adequate perfusion is fundamental both for solution levels and chemo-electrical conducitivty. Hair follicles are metabolically active<span class="inference">[6E]</span> and require consistent vascular support. The epicranial aponeurosis is a dense, fibrous layer with limited intrinsic vascularity, and with <b>aging</b>, dermal capillary rarefaction and ECM stiffening reduce perfusion in the subgaleal and dermal zones<span class="inference">[4A, Ustener E. et al, 4L, 4M]</span>, plausibly contributing to AGA.
+</p>
+<p>
+    Physiological environments—particularly during tissue regeneration—are inherently dynamic, with ongoing extracellular matrix remodeling that modulates cell behavior and gene expression. This dynamic quality is evident in emerging biomaterial research, where scaffolds responsive to external stimuli (such as magnetic fields) can achieve large-scale stiffness changes, promoting stem cell differentiation while maintaining biocompatibility<span class="inference">[1A, 1B]</span>.
+  </p>
+<p>
+    In the scalp context, this suggests that interventions capable of dynamically modulating tissue stiffness—such as massage—may restore the mechanical and vascular environment necessary for follicular health, counteracting the sclerotic remodeling observed in AGA; not only that, but modulating stress, helping corticotropins support keratinocyte survival and barrier function. <img src="assets/chainsaw1.png" style="float: left; width: 210px; margin: 0.5rem 0.8rem 0 0;"/>
+    Keratinocytes help prevent water loss, and lighter skins (as in the demographics shown) may be more vulnerable to such loss due to both keratinocyte irresponsiveness and sun sensitivity (cfr. “pyroptosis”<span class="inference">[3F]</span>). <span class="inference">[3A, 4A, 4K]</span><br/>
+    An interesting set-back, or deeper step to take, would be consideration of black and white lipid content. DHT may suppress melanin synthesis<span class="inference">[8E, 8F]</span>.<br/> 
+    Regions with high vascularity and metabolic activity—such as facial, axillary, and pubic areas—retain elastic connective tissue and robust hair growth, in contrast to the scalp and forehead. Androgens stimulate growth in these zones, while scalp follicles under AGA may suppress growth factors.
+  </p>
+</div>
+<div class="divider">
+  *<br/>
+<span class="inference">[()]</span><br/>
+  *
+</div>
+<div class="section">
+<h3>.1 – Stress, Cleansing, and Endothelial Burden</h3>
+<p> <img src="assets/chainsaw2.png" style="float: right; width: 280px; margin: 0 0 0.4rem 0.6rem;"/>
+    The skin expresses local cortisol signaling pathways, mirroring the central HPA axis and functioning as a stress sensor<span class="inference">[3A]</span>. Scalp fascia is dense in mechanoreceptors<span class="inference">[9A]</span>, and hair follicles contribute to sensory adaptation through mechanotransduction pathways<span class="inference">[9C, 9D]</span>.<br/>
+    Local cortisol and mechanosensory inputs translate psychosocial and thermal fluctuations into biological effects on hair cycling. Vasomotor tone modulates heat exchange and local metabolic load, linking vascular tone to the scalp’s ability to dissipate or retain heat <span class="inference">[2B]</span>.
+  </p>
+<p>
+    Acute stress narrows perifollicular capillaries in murine models, demonstrating a neurovascular stress response<span class="inference">[3A]</span>. Reducing muscle tension is routinely recommended to support scalp perfusion<span class="inference">[3C]</span>. Sleep-driven lymphatic and waste clearance, while less studied in the scalp, likely supports tissue homeostasis<span class="inference">[2A]</span>. Migraine models show meningeal inflammation, lymphatic output, and pain are linked, reinforcing a fluid-based contribution<span class="inference">[3B, 6A]</span>.
+  </p>
+<p>
+    Stress-driven increases in cortisol elevate transepidermal water loss, weakening the skin barrier and increasing vulnerability to dermatoses<span class="inference">[3B]</span>. It's plausible that barrier dysfunction and perfusion loss form a reinforcing cycle whose direction may trigger degeneration or reaction.<br/>
+    Physiological adaptation to heat—via environmental exposure or exertion—increases water loss, highlighting a tradeoff between thermal adaptation and hydration status<span class="inference">[2B]</span>.<br/>
+    This dynamic may converge, imposing cumulative endothelial burden and progressive decline in the scalp structure and pipes. Machinic routine "is kerygmatic. [It] embodies 'pure being without any predicate.'" Levees break. "Tiredness has a broad heart". Cells retreat on themselves and set an alarm - DHT indeed stimulates hair grow. But "private tiredness, not ours, but mine over here and yours over there" exhausts communication and "proves violent because it destroys all that is common or shared, all proximity, and even language itself".
+  </p>
+</div>
+<div class="divider alt">
+<div class="line">
+<span>*</span>
+</div>
+<div class="line">
+<span class="inference">[()]</span><br/>
+</div>
+<div class="line stars">
+<span>*</span><span>*</span>
+</div>
+</div>
+<div class="section">
+<h3>.2 – Pains of a Boiling Frog</h3>
+<p> Chronic pain may serve as the body’s metabolic detection of low perfusion or lymphatic stagnation—particularly through fascial nociception and neuroimmune amplification.<br/>
+  The psychosomatic overlap of pain is robustly documented in psychodermatology, showing that pain is entangled with emotional and cognitive states. Psychological stress further impairs the skin barrier by downregulating antimicrobial peptides and increasing vulnerability to infection in animal models<span class="inference">[3A, 4A]</span>.
+</p><p>
+  Fascial tissues, by virtue of their load-bearing function and dense innervation, are susceptible to nociceptive signaling under excessive tension or microtearing<span class="inference">[7B]</span>. Yet these signals can be twisted constructively as with microneedling. "A small amount of self-inflicted harm [Gewalt] protects one from a much larger danger, which would prove deadly". But <b>lacking</b> space for receiving or processing such signals, empty, open spaces of negative pressure - leads to self-referential build up. "Because Otherness is disappearing, we live in a time that is poor in negativity. [As in the story of Pierino e il lupo, <a href="https://www.youtube.com/watch?v=XTZJ5Yxn6LI">today</a>,] generalized communication and surplus information threaten to overwhelm all human defenses."</p><p>
+Perfusion failure disrupts the follicular cycle and balance, leading to reduced density and thickness, mediated by cytokines and angiogenic factors<span class="inference">[3C]</span>. Circulatory stress contributes to follicular dysfunction<span class="inference">[4A, 4E]</span>. The skin’s androgen metabolism links vascular compromise and pain<span class="inference">[4A]</span>. As follicles become more hypoxic, local androgen metabolism may drive pain and degeneration and chronic tissue stress can amplify pain signaling. Senescent neurons, including both directly injured and bystander cells, are a major source of IL-6, a key SASP cytokine implicated in nociceptor hyperexcitability. <br/>
+"Even Nietzsche, who replaced Being with Will, knew that human life ends in deadly hyperactivity when every contemplative [beschaulich] element is driven out". <br/>
+Targeted elimination of senescent cells in nerve-injured mice resulted in improved nociceptive behaviors, suggesting that cellular <b>senescence</b> is a modifiable driver of persistent pain<span class="inference">[6B]</span>. <br/>
+Tissue that stays active remains active — like neurons fire and wire — from "a pathological standpoint, the incipient twenty-first century is determined neither by bacteria nor by viruses, but by neurons"; on the other hand, sclerotizazion and follicular miniaturization in the scalp are associated with diminished regenerative potential <span class="inference">[3C, 4A, 4E]</span>. Dampened metabolism may result in fats deposit<span class="inference">[7D]</span>. Restoring microcirculation may work both downstream and upstream of current pharmacological interventions, respectively restoring flow capacity as obtained with vasodilation by Minoxidil and silencing androgenic stress like Finasteride/Dutasteride.</p><p>
+If hair acted as a terrain subclinical health signal (a "metabolic echo")<span class="inference">[5C]</span>, and tissues maintain homeostasis through secretion of cytokines, growth factors, and peptides<span class="inference">[9A]</span>, contributing to their activity and clearance through progressive stimulation (and deathrophization through activation) of the scalp should have a profound impact on the biome. <br/> Interventions like low-level light therapy (LLLT) and microneedling promote growth factor release, stem cell activation, and angiogenesis, suggesting a feedback loop between sensory input and metabolic response. </p>
+</div>
+<div class="divider">
+  *<br/>
+<span class="inference">[()]</span><br/>
+  *
+</div>
+<div class="section">
+<h3>.3 – Posture</h3>
+<p>
+    Chronic cervical muscle tension impairs blood flow, irritates nerves, and slows the movement of fluids through skin and connective tissue.<br/>
+  Long-term strain narrows capillaries and disrupts scalp autonomic regulation. Fascia and connective tissue distribute tension throughout the cranial–cervical axis; when chronically stiffened, these networks lose elasticity, impeding fluid exchange and sensor coordination. Structures like Piezo1 channels—mechanical force sensors found in various tissues—illustrate the emerging recognition that tension-bearing matrices shape physiological signaling<span class="inference">[9C]</span>. Their role in scalp dynamics remains underexplored, but their presence reflects a wider principle: mechanical stress, if unresolved, can desynchronize the structural–neural interface.<br/>
+    Cervical spine misalignment or forward head posture can stretch and compress nerves and blood vessels, impairing systems, from breathing and digestion to circulation. These distortions increase sleep apnea risk and destabilize vital rhythms<span class="inference">[7A, 7F]</span>.<br/>
+    Postural habits are thus influencing regeneration and maintenance throughout the body.
+  </p>
+<p> Animals, lacking homes, are conserving fur and the highest degree of motility. For humans with sedentariety came disconnection, atomization, overlooking "the systemic violence inhabiting achievement society, which provokes psychic infarctions. It is not the imperative only to belong to oneself, but the pressure to achieve that causes exhaustive depression. See in this light, burnout syndrome does not express the exhausted self so much as the exhausted, burnt-out soul." <i>With Faust I made a mistake... it was a colossal, memorable mistake... That wretch had no soul at all, and for this reason he seemed to overflow with it: he was possessed only by an inextinguishable frenzy of planning, of continuous doing and undoing, with no other purpose than the action itself.</i> (F. Savater, <i>Creature dell'aria</i>). You don't need a face to connect, just electricity, let alone hair. We're undergoing the same marbling process of wagyu calves - we're becoming statues. "The general denarrativization of the world is reinforcing the feeling of fleetingness. It makes life bare."
+    <br/>We're not protected from the sun anymore. "Now bare, sheer life itself is holy, and so it must be preserved at any cost." <br/> External social cues like hair are sacrifiable in principle when we're well oiled part of urbanization. Accomodating for such life style welcomes higher hormonal excursion when moving is needed. While overtraining is counterproductive, and complete sedentariety leads to death, the basal state of testosterone much like basal temperature are indexes of health. A dysregulation between the former and androgen cycles - as in hair cycle - should be investigated, considering that <a href="https://en.wikipedia.org/wiki/Pattern_hair_loss">castrated males don't lose hair</a>. Androgen excursion may explain the "paradox" of DHT both promoting vellus into beard and correlating with hair loss<span class="inference">[8L]</span>.
+</p><p>
+  “Dermal depressive failure” names the skin’s inability to maintain balance under prolonged chemical or vascular stress—a breakdown that mirrors postural or metabolic decline. Posing barriers, saying no doesn't work - the "violence of positivity does not deprive, it saturates; it does not exclude, it exhausts. That is why it proves inaccessible to unmediated perception." Hair as a metabolic echo persist like an inconvenient witness. "The late-modern achievement-subject, with a surplus of options at its disposal, proves incapable of intensive bonding. Depression severs all attachments."<br/>
+  Poor posture is widespread and often left uncorrected, leaving regions like the scalp underperfused <span class="inference">[7A]</span>. Mental and physical stress reinforce this, interrupting feedback loops that regulate vascular tone and thermal balance <span class="inference">[3B]</span>.<br/>
+  The modern “head-down” life—bureaucratic, screen-bound—mirrors the cultural indifference (of men) toward male hair loss: too late, unprompt, looking for a one-shot or a little, five-seconds pill. Prevention, self-care, prohibitions, "commandements, and the law are replaced by projects, initiatives, and motivation." Harassing others to conceive status is the other side of the coin, subjugating facial tension to this passive-aggressive mechanism <span class="inference">[9G, cfr. Florenskij P.A.]</span>. "The exploiter is simultaneously the exploited[,] who exploits itself as his own vassal."<br/> "The capitalist economy absolutizes survival. It is not concerned with the good life. [...] It takes livingness from life [...] stripped of all trascendent value [the] inner logic of achievement society dictates its evolution into a doping society." "Health becomes self-referential".
+</p>
+</div>
+<div class="divider alt">
+<div class="line">
+<span>*</span>
+</div>
+<div class="line">
+<span class="inference">[()]</span><br/>
+</div>
+<div class="line stars">
+<span>*</span><span>*</span>
+</div>
+</div>
+<div class="section">
+<h3>.4 – Stimulation</h3>
+<p>The cure shall be "eloquent, seeing, reconciliatory tiredness in opposition to speechless, sightless, divisive tiredness. [...] One sees, and one is seen. One touches, and one is touched. [...] I am not tired 'of you' [...] but rather [...] <a href="https://youtu.be/IrvMrf-Pjhw?t=63">'with you'</a>." Suppressing stress hormones is very different than downregulating their peak. Letting circulation flow means not only bringing nutrients to the hair and clearing their waste products - it also means signaling to the body that unprompt levels of DHT are being produced, precisely there.<br/>
+    Both glabrous and hairy skin are mechanosensory organs, but respond differently<span class="inference">[9D]</span>.<br/>
+    Hair operates as a sensory interface, integrating thermal, hormonal, and mechanical inputs. Mechanosensory neurons respond to hair movement, pressure, and touch<span class="inference">[9D, 3B]</span>.<br/>
+    Though humans lack vibrissae, the scalp and periauricular areas retain sensory functions, follicles are embedded neurovascular units.<br/>
+    Mast cells release nitric oxide, cytokines, and VEGF—key in vascular and inflammatory responses<span class="inference">[3B]</span>. Platelets and megakaryocytes, produced in bone marrow and regulated by lung signals, influence vascular dynamics<span class="inference">[4D]</span>. Wound healing capacity is a core tissue function <span class="inference">[1C, 1E, 5I]</span>. Postural strain and fascial stiffness reduce skin pliability and disrupt oxygenation, breaking loops essential to follicle health. Hair loss is not just a symptom but a regulatory element in this system, at the forefront of the skin barrier.<br/>
+</p>
+<p>Loss of such functions hints at subtle changes in the organism that plausibly go undetected to the subject longer than they go to hair.</p>
+<p>
+    Hair loss may signal failed dissipative control over inflammation. Recovery requires mobilizing the regenerative capacity of organs<span class="inference">[9C, 9A]</span>.<br/>
+    Interventions target this system: minoxidil boosts blood flow<span class="inference">[3C]</span>; massage and microneedling restore elasticity; capsaicin may enhance neurovascular tone; androgen blockers reduce sebum production by lowering DHT, potentially altering the scalp’s evaporative dynamics and thermal buffering. Fascia underpins all of these systems<span class="inference">[9A]</span>.<br/>
+    But how does Minoxidil address vascular thickening? Does vasodilation prioritize vascular density?
+  </p>
+</div>
+<div class="divider">
+  *<br/>
+<span class="inference">[()]</span><br/>
+  *
+</div>
+<div class="section">
+<h3>.5 – Stimulation as Signal-Restoration</h3>
+<p>
+  By inducing vascular density instead of vasodilation, sensory surface increases. Indeed taking the brain as an analogy, its jagged surface is a feature to extend it. Wider surface area may also help dissipating heat.<br/> <span class="image-float-wrap"><img src="assets/chainsaw7.png" style="float: center; width: 300px; margin: 0.5rem 0.8rem 0 0;"/><span class="caption">thankyou ChatGPT and Perplexity</span>
+</span>
+    Massage, when applied with sufficient pressure and rhythm, acts as a targeted mechanical signal to subdermal and fascial tissues<span class="inference">[3C]</span>. In the context of fascial collapse (see .3), it restores interstitial and perineural signaling by reintroducing gradient forces—pressure, shear, and stretch—which activate mechanotransduction cascades<span class="inference">[9A, 7B]</span>. These inputs trigger viscoelastic remodeling (creep, relaxation, mild microtearing), reducing stiffness and restoring a regenerative environment.
+    DHT is converted from other androgens in peripheral tissues<span class="inference">[5K]</span>. It's also involved in the growth of prostate. Male reproductive features are external per se: fertilizing agents reach for an outside-in incubator.
+  </p>
+<p>
+
+Cold exposure in relationship with the arrector pili (see Dimensions and methods, on detachment and irreversible loss from it) is being investigated<span class="inference">[6F]</span>. Piloerection, or horripilation, happens from cold, but also from electricity. If the scalp fascia was effectively a tensile transmitter, continuation of the elastic skin on the neck that protects from whiplash, sense of temperature and mechanotransduction would come together under the umbrella of recent work on piezo channels<span class="inference">[9H]</span>. It's impossible to tackle such a complex, evolutionary relationship between different sensations in the restricted context of scalp health - who is the chicken, inflammation, who is the egg, stress?</p>
+<p> The easiest thing to do would be considering the simple physical law that PV = nRT. Like vascular density, sensory surface and heat dissipation due to biological exhaustion (overgrown biotissue needs increased metabolism and so depletes energy from the rest of an organism) cohexist, still a system that strives for homeostasis has to keep up with such physical limitation<span class="inference">[Musk E.]</span>. If there is a limit to sufferable vascular pressure, than the only way to increase heat resistance is by volume. Minoxidil does this with vasodilation. But if DHT is to offer increased tissue resistance to burn (DHT is shown to help heal burn wounds<span class="inference">[3H]</span>), such tissue would represent higher quality material for biological heat resistance than blood.</p>
+<p>
+    Excess DHT may provoke tissue into outflowing and not surviving detached from its biological home - but healthy DHT levels may be key to increase actual density of regulators in the same volume. <br/>
+If overproduction of DHT was due to inflammation, a reclassification of this problem as autoimmune may be successful. Keratinocytes and DHT seem to be regulating the process by which skin protects the body from solar insult<span class="inference">[3F, 3H]</span>. "Self-absorption does not produce gratification, it produces injury to the self; erasing the line between self and other means that nothing new, nothing 'other,' ever enters the self [...]. Self-love means taking an explicit stand vis-à-vis the Other. Narcissism, in contrast, blurs the border. If one suffers from a narcissistic disorder, one sinks into oneself." One cannot gaze at the sun, not immersed in oneself with eye closed, not without ground support.
+</p>
+<p>"Learning to see means 'getting your eyes used to calm, to patience, to letting things come to you' [...]. Reacting immediately, yielding to every impulse, already amounts to illness and represents a symptom of exhaustion".<br/> 
+    Accomodating for a sensory-friendly cellular substrate by reducing its stiffness is achievable through massage, and further goals of hydration and bulging are at hand.<br/>
+    This mechanical signaling can also increase oxytocin and lower vasopressin in craniofacial regions<span class="inference">[9B]</span>, modulate systemic hormones via circulation and shift autonomic tone—particularly through osteopathic techniques<span class="inference">[9A]</span>.
+  </p>
+<p>
+    By stimulating dermal–follicular units both mechanically and neurologically, manual therapy can affect local inflammation, sebum levels, and broader neural circuits. Stress peptides modulate immunity, pigmentation, and antimicrobial defenses in skin<span class="inference">[3A]</span>. These signals are transduced through barrier-resident cells like keratinocytes and melanocytes, linking local and systemic responses<span class="inference">[5E, 4K, 8J]</span>.<br/>
+    Treating the skin as a signaling filter between the internal biome and external ports helps sustain vitality at the interface between cellular homeostasis and environmental turbulence. Techniques like breathing, massage, and relaxation help re-establish balance between internal physiology and environmental load.
+  </p>
+</div>
+<div class="divider alt" style="
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  text-align: center;
+">
+<!-- Symbol stack -->
+<div class="symbol-block">
+<div class="line"><span>*</span></div>
+<div class="line"><span class="inference">[()]</span></div>
+<div class="line stars"><span>*</span><span>*</span></div>
+</div>
+<!-- Video + caption -->
+<div class="video-section" style="margin-top: 0.5rem;">
+<iframe allowfullscreen="" frameborder="0" height="158" loading="lazy" src="https://www.youtube.com/embed/6fd-Q_Lxn_s" title="YouTube video 6fd-Q_Lxn_s" width="280"></iframe>
+<div class="caption" style="font-size: 0.8em; margin-top: 0.5em;"><em>the guts came back</em></div>
+</div>
+</div>
+<div class="section">
+<h3>.6 – Characterising Sensory Tissue</h3>
+<p>
+    Sensory function in the craniofacial and scalp region arises from layered networks of mechanoreceptors, fascia-integrated structures, and afferent nerves, which together convert touch, pressure, and tension into systemic signaling<span class="inference">[9C]</span>.
+  </p>
+<p>
+    The scalp and facial skin contain Merkel cells and Pacinian corpuscles for detecting pressure and vibration<span class="inference">[9D]</span>, along with C-tactile afferents (affective touch) and Ruffini endings (shear/stretch). The fascial network—periosteal, endomysial, and perimysial layers—acts as the body’s largest sensory and proprioceptive organ<span class="inference">[7B]</span>.<br/>
+    The superficial fascia (galea aponeurotica)<span class="inference">[7F]</span> distributes mechanical loads across cranial compartments. Fascial fibroblasts express Piezo1 channels, potentially influencing both glial and vascular systems<span class="inference">[9C]</span>.<br/>
+    The skin responds to mechanical input such as massage or low-level light therapy by modulating oxytocin, cortisol, and immune activity<span class="inference">[9B]</span>. This sensory interface likely helps regulate stem cell activation and stress resilience.<br/>
+    Follicular regeneration, in contrast to muscle hypertrophy, depends on coordinated vascular, metabolic, and immune conditions—rather than mechanical loading<span class="inference">[3C]</span>.
+    Fascia operates as a dynamic signaling matrix. Biotensegrity models frame it as a structural filter that interprets mechanical and environmental signals at scale<span class="inference">[7B]</span>.
+  </p>
+<p>
+    These considerations do not imply therapeutic certainty but frame a broader exploration: what does it mean that sensory tissues organize regeneration? "The vita contemplativa is not a matter of passive affirmation and being open to whatever happens. Instead, it offers resistance to crowding, intrusive stimuli. Instead of surrendering the gaze to external impulses, it steers them in sovereign fashion."
+  </p>
+<p> In what quality different parts of the scalp differ in sensory features? mechanical loads are discussed for AGA patterns<span class="inference">[Ustener E. et al]</span> but adding the thermoregulative dimension address a basal charachteristic of human: forehead is bald. This vertical zone underneath the horizontal sheat that's constantly exposed to the sun is bald as the rear neck in a specular fashion. It's also non flexible, unlike the nape, so the main skull-protection it provides is in being a homogeneous protuberance. A very flat protuberance that can accumulate a lot of pus and lose hair starting from the zones furthest from the rest of hairless face. Indeed, two indentations are formed between long-lasting, side hair and hair over the nose. As if breathing, and the cooling effect that comes with it, was particularly functional for the forehead.</p>
+<p>A conclusive speculation is that different sensory tissue features different apparatus, turning pathology-target co-factors faceted. Sensory tissues organize regeneration in that they react to different needs from different areas of the body. In this view, scalp massage is not symptomatic care but a way of engaging the upstream dynamics of tissue logic, potentially reactivating processes suppressed in numbness. Unlike muscle hypertrophy coming from mechanical load, the load such tissues bear, and the activity they're justified to metabolise, is sensory.</p>
+</div>
+<div class="divider">
+  *<br/>
+<span class="inference">[()]</span><br/>
+  *
+</div>
+<div class="section">
+<h3>.7 – (re)generation</h3>
+<p>
+    The skin, as the body’s largest organ, functions as a barrier to environmental stressors and supports the matrix necessary for follicular regeneration<span class="inference">[5A]</span>. <img src="assets/chainsaw3.png" style="float: left; width: 300px; margin: 0.5rem 0.8rem 0 0;"/>
+</p>
+<p>
+    Scalp hair likely evolved to reduce solar absorption and conserve sweat, especially in early bipedal hominins in arid climates. Tightly curled hair minimizes heat gain and moisture loss, optimizing cerebral cooling<span class="inference">[5A, 5B]</span>.<br/>
+    With evolution new sources of inflammation come and mental burden - viral "violence cannot account for neuronal illnesses such as depression, ADHD, or burnout syndrome, for it follows the immunological scheme of inside and outside. [...] Burnout syndrome occurs when the ego overheats, which follows from too much of the Same." Too much of hair promotion from DHT - it's useless. But it's possible that moving it around, making it circulate from a vexed follicle to those around...
+  </p>
+<p>
+    Adequate oxygenation is critical<span class="inference">[9G]</span>. The lungs contribute to tissue repair by producing platelets and PDGF<span class="inference">[4D]</span>. Hypoxia accelerates cellular senescence and hinders follicular recovery. DHT has been seen operating as both tissue healing promoter and delayer [3H]. Cortisol and androgens effectively cause hirsutism.<br/>
+</p>
+<p>     Hair co-evolution as thermoregulator and social cue while losing the external barriers it poses in wild ecosystem exposes a loss of function in motility feedback. Loss of touch, "social" (environmental) stress and severed mobility from the animal state - flying, fitting in balls like water, being "multi-tasking" - when conflict still "founds personal identity" - diminishes the need for external metabolism driven by sensory curiosity. "What proves problematic is not individual competition per se, but rather its self-referentiality, which escalates into absolute competition", at complete loss of openness - the "late-modern achievemnt-subject [...] liberates itself into a project." <i>One day I will grow back</i>, says the recessive follicle while suffocating with DHT.<br/>
+    While DHT helps with the creation of reproductive organs and modulates other vescicles in wound healing, these aren't cronic processes. Hair have long reproductive cycles - 3, 4 years - and this makes it possible to reverse and prevent long term degneration - but it's also a sacrifiable process in this intricate economy of endocrine modulators.
+  </p>
+<p>
+  Hair cycling depends on precise environmental conditions: oxygenation, temperature, vascular tone, and tissue flexibility all influence whether follicles remain dormant or re-enter growth. While certain immune and adipose cell types appear to trigger the early regenerative phase—by releasing repair signals or responding to cold stimuli—these effects likely converge within mechanical and metabolic readiness<span class="inference">[5A, 9C]</span>.<br/>
+  Rather than focusing on isolated pathways, it's suggested that regeneration emerges when upstream constraints—hypoxia, stiffness, thermal stress—are lifted. Massage and other sensory interventions may achieve this by reactivating tissue communication networks and restoring baseline conditions for growth.
+</p>
+<p>
+    These insights expand regeneration from a cell-level event to a condition that emerges from systemic readiness. If follicles depend on oxygen, elasticity, and metabolic exchange, then interventions that restore those properties deserve closer scrutiny.<br/> <span class="image-float-wrap" style="width: 20%;">
+<img alt="" src="assets/chainsaw8.png"/>
+<span class="caption" style="font-size: 0.8em">[Peña O. I. G., Zavala M. A. L., Ruelas H. C.]</span>
+</span>
+    It may be significant that the state of the market is akin to the situation in the anticoagulant sector, without results - aside from costly patches; a relatively minor segment (6th biggest in the world) with a single drug (Eliquis, 9.9B revenue) that is second biggest after an anti-inflammatory (Humira, 20B).
+Was hair loss condition clearer in its etiology, current pharma wouldn't feel like a shot in the dark. It's significant of a market considered aesthetic — but, if we were right, rooting in a severe condition such as vascular injury.<br/>
+    Massage reconditions this terrain—consolidating circulation, softening fascia, activating sensory feedback—where pharmacology does not. Environmental and behavioral factors—hydration, thermal stress, microcirculation—modulate this regenerative potential, making the restoration of tissue “readiness” (vitality, potential) a prerequisite for effective therapy.<br/>
+    True regeneration re-emerges only when upstream readiness—vascular, metabolic, sensory—is restored<span class="inference">[4J]</span>. At that point, both FA and AR act within a recovered landscape.
+  </p>
+</div>
+<div class="divider alt">
+<div class="line">
+<span>*</span>
+</div>
+<div class="line">
+<span class="inference">[()]</span><br/>
+</div>
+<div class="line stars">
+<span>*</span><span>*</span>
+</div>
+</div>
+<div class="section">
+<h2>Conclusions and Limitations</h2>
+<p>
+  Our (me and the Lost in the Norwoods army) work built a complex etiology around a condition that would raise more awareness given a different context: for example, if our pets were to lose their fur, we'd be worried with all such of serious illnesses up to autoimmune disease (or cytokine storms as seen in COVID and other hypotheses such as scalp atrophy in sclerosis<span class="inference">[3F, 2C]</span>)—a path already suggested for Alopecia Areata<span class="inference">[5J]</span>. This etiology tries to cover and conserve what's already considered working—vasodilation for Minoxidil, androgens homeostasis for Finasteride—and expand on it: respectively, vasodilation isn't the same as complex angiogenesis, and hormones should be treated as signals, not symptoms. With a twist, perpetrator "and victim can no longer be distinguished."
+  <span class="image-float-wrap">
+<img alt="" src="assets/chainsaw5.png"/>
+<span class="caption">ahah just being sketchy here ... ...unless</span>
+</span>
+</p>
+<p>
+    In particular, the vascular triad model (cardiovascular burden, sclerotization, and flow capacity) offers a focused angle that recontextualizes AGA severity as not merely genetic or hormonal but circulatory in its chronicity. This proposal, while anchored in mechanistic plausibility and supported by cross-domain comorbid correlations, lacks direct longitudinal testing.
+  </p>
+<p>
+    As mentioned in the Dimensions section, the aspects of scalp composition, thickness, and density may be a prompt for more differential analysis.
+     <br/>
+    Alopecia is better read as a surface expression of systemic conditions, adaptive energetics, and sociosomatics—not only follicular failure... "self-refentiality produces a paradoxical freedom that [...manifest...] psychic indisposition" to cure. Care time is neglected! The burden remains to not reduce this complexity prematurely but to stage our research questions carefully, in tune with the multidimensionality of the problem.
+
+  </p>
+<p>One emerging speculative question is whether skeletal morphology (such as cranial bone structure) modulates vascular behavior or mechanical stress across scalp zones.
+    Because the cervical spine integrates autonomic regulation, its mechanical dysfunction can extend scalp hypoperfusion into broader systemic instability.<br/>
+    An unresolved axis may exist between cranial morphology and skin plasticity, particularly in the calcification-prone zones where perfusion loss accelerates.<br/>
+    We propose competition between bones and skin in stem homeostasis<span class="inference">[9E, Ustener E. et al, 1C, 1D, 4J, 7F]</span>. Does bone density and large shape make for thicker skin? We see plants as a model where cortical and ciliary tissues have found balance.<br/>
+    There's no evolutionary reason (ontological, except thermoregulation<span class="inference">[5B]</span>) for going bald, except maybe "looking" more aggressive, masculine, and even having some hedge in combat, as the hair usually remaining, if grasped, gets your opponent's hand closer to teeth, which one could use as a weapon. Is this a relic of testosterone related aggressiveness?<span class="inference">[5C]</span>.<br/>
+    We see a strong evolutionary rationale (gnoseological) for going bald as a signal of underlying conditions: CVH, dehydration, which if untreated are way worse than any psychological distress; signaling to conscience to rest is a good feature. "C[o]lture presumes an environment in which deep attention is possible."<br/>
+    Given all of this, we're on theoretical ground, with close to no evidence, and would like to contribute to an exploratory prompt.
+  </p>
+</div>
+<div class="section">
+<h2>Alcohol and smoke as good options</h2>
+<div class="distributed-text">
+<img alt="image" src="assets/chainsaw4.png"/>
+<div class="text">
+<p style="text-align: left;">A shout-out to our sponsors.</p>
+<p style="text-align: center;">It's known that alcohol helps nutrients reach deeper tissues (<a href="https://youtu.be/OW2z3pMILm8">A. Schwarzeneger on alcohol</a>) and that nicotine is a vasodilator (more ambiguously than niacin).</p>
+<p style="text-align: right;">We hope for a future with safe-consumption options of these products.</p>
+</div>
+</div>
+<span class="image-float-wrap" style="width: 20%;">
+<img alt="" src="assets/chainsaw13.png"/>
+</span>
+</div>
+<div class="divider alt">
+<div class="line">*</div>
+<div class="line"><span class="inference">[()]</span></div>
+<div class="line stars"><span>*</span><span>*</span></div>
+</div>
+<div class="section">
+<h2>Future directions</h2>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ZRTNHDd0gL8?start=950" title="YouTube video player" width="560"></iframe>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LbMqXxPlMrk?si=_jSy3J4WkysElVId" title="YouTube video player" width="560"></iframe>
+</div>
+<div class="divider">
+        *<br/>
+<span class="inference">[()]</span><br/>
+        *
+      </div>
+</div>
+<div class="sidebar">
+<ul>
+<li><strong>Introductory / Closed source:</strong>
+<ul>
+<li>Chrousos, G. P., "Stress and disorders of the stress system". <a href="https://www.nature.com/articles/nrendo.2009.106">Nature Reviews Endocrinology</a>, 2009</li>
+<li>Florenskij, P. A., "La colonna e il fondamento della verità. Saggio di teodicea in 12 lettere"</li>
+<li>Dutton E. et al, "Population differences in androgen levels: A test of the Differential K theory". <a href="https://www.researchgate.net/publication/284786820_Population_differences_in_androgen_levels_A_test_of_the_Differential_K_theory">PaID</a>, 2016</li>
+<li>Musk E., physics are the law, everything else is recommendation, <a href="https://x.com/ElonClipsX/status/1936638734818009566">twitter</a>, <a href="https://x.com/elonmusk/status/1940029010693472616">twitter</a>.</li>
+<li>Peña O. I. G., Zavala M. A. L., Ruelas H. C., "Pharmaceuticals Market, Consumption Trends and Disease Incidence Are Not Driving the Pharmaceutical Research on Water and Wastewater." <a href="https://www.mdpi.com/1660-4601/18/5/2532">ERPH</a>, 2021</li>
+<li>Ustener E. et al, "Cause of Androgenic Alopecia: Crux of the Matter". <a href="https://journals.lww.com/prsgo/fulltext/2013/10000/cause_of_androgenic_alopecia__crux_of_the_matter.9.aspx">PRS</a>, 2013</li>
+</ul>
+</li>
+<li><strong>1 Tissues and Biomimetics:</strong>
+<ul>
+<li>1A Li, J. et al, "Magnetic Liquid Metal Scaffold with Dynamically Tunable Stiffness for Bone Tissue Engineering". <a href="https://www.sciencedirect.com/science/article/abs/pii/S2772950822002527">Bioactive Materials</a>, 2022</li>
+<li>1B Bertagnolli, R., "Paving the way to more precise tissue engineering with help from metal". <a href="https://www.linkedin.com/pulse/paving-way-more-precise-tissue-engineering-help-metal-bertagnolli-gn2qe">Linkedin</a></li>
+<li>1C Barnes, M., "The Role of Blood Flow in Reversing Hair Loss". <a href="https://cellustrious.com/the-role-of-blood-flow-in-reversing-hair-loss">Cellustrious</a>, 2023</li>
+<li>1D "Calcium beyond the bones". <a href="https://www.health.harvard.edu/womens-health/calcium-beyond-the-bones">Harvard Health Publishing</a>, 2010</li>
+<li>1E Anjum M. A. et al, "Stimulation of hair regrowth using 2-deoxy-D-ribose". <a href="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2024.1370833">Frontiers in Pharmacology</a>, 2024</li>
+<li>1F Minoxidil. <a href="https://www.sciencedirect.com/topics/neuroscience/minoxidil">AI generated definition based on: Frontiers in Neuroendocrinology</a>, 2019</li>
+</ul>
+</li>
+<li><strong>2 Brain Physiology / Cooling:</strong>
+<ul>
+<li>2A Xie, L. et al, "Sleep drives metabolite clearance from the adult brain". <a href="https://pubmed.ncbi.nlm.nih.gov/24136970/">Science</a>, 2013</li>
+<li>2B Werner, J., "Human temperature regulation". <a href="https://link.springer.com/article/10.1007/s00421-009-1216-1">Eur J Appl Physiol</a>, 2010</li>
+<li>2C Cutolo, M. et al, "Cerebrovascular Involvement in Systemic Sclerosis". <a href="https://acrjournals.onlinelibrary.wiley.com/doi/full/10.1002/acr2.70032">ACR</a>, 2025</li>
+</ul>
+</li>
+<li><strong>3 Stress &amp; Scalp Health:</strong>
+<ul>
+<li>3A Slominski, A. et al, "A nervous breakdown in the skin". <a href="https://www.jci.org/articles/view/33508/">JCI</a>, 2007</li>
+<li>3B Paus R. et al, "Neuroimmunoendocrine circuitry of the 'brain-skin connection'". <a href="https://www.cell.com/trends/immunology/abstract/S1471-4906(05)00264-4">Trends in Immunology</a>, 2006</li>
+<li>3C "Massage and tissue remodeling". <a href="https://submissoesrevistacientificaosaber.com/index.php/rcmos/article/view/979">Revista Científica O Saber</a>, 2023</li>
+<li>3D Koyama T. et al, "Scalp massage and dermal papilla cells". <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4740347/">PMC</a>, 2016</li>
+<li>3E Peter M., "Itching is a stress factor". <a href="https://medizinonline.com/en/itching-is-an-immense-stress-factor/">medizinonline</a>, 2022</li>
+<li>3F Sawaya M., "Inflammation in androgenetic alopecia". <a href="https://www.ishrs-htforum.org/content/22/3/86">ISHRS</a>, 2012</li>
+<li>3G Slominski, A., Zmijewski M., "Glucocorticoids inhibit wound healing". <a href="https://www.researchgate.net/publication/316089235_Glucocorticoids_Inhibit_Wound_Healing_Novel_Mechanism_of_Action">JID</a>, 2017</li>
+<li>3H Shi H. et al, "Controlled dual release of dihydrotestosterone and flutamide from polycaprolactone electrospun scaffolds accelerate burn wound healing". <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9540550">FASEB</a>, 2022</li>
+</ul>
+</li>
+<li><strong>4 Vascular Health &amp; Perfusion:</strong>
+<ul>
+<li>4A Asfour L. et al, "Male Androgenetic Alopecia". <a href="https://www.ncbi.nlm.nih.gov/books/NBK278957/"> Endotext</a>, 2023</li>
+<li>4B Thom et al., "Metabolic Syndrome, Cardiovascular Disease and the Hair Growth Cycle: Addressing hair growth disruptions using Nourkrin® with Marilex® as a proteoglycan replacement therapy: A concise review" <a href="https://www.dermatojournal.com/articles/adr-aid1004.php"> dermatojournal</a>, 2018</li>
+<li>4D Lefrançais E. et al., “The lung is a site of platelet biogenesis and a reservoir for hematopoietic progenitors.”<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5663284/"> Nature</a> , 2017</li>
+<li>4E Yano, K. et al., "Control of hair growth and follicle size by VEGF-mediated angiogenesis". <a href="https://www.jci.org/articles/view/11317">JCI</a>, 2001</li>
+<li>4I Kato H. et al, "The Effects of Ischemia and Hyperoxygenation on Hair Growth and Cycle". <a href="https://www.tandfonline.com/doi/full/10.1080/15476278.2020.1794271">Organogenesis</a>, 2020</li>
+<li>4J Zhou S. et al, "Crosstalk between endothelial cells and dermal papilla entails hair regeneration and angiogenesis during aging". <a href="https://www.sciencedirect.com/science/article/pii/S2090123224001838">JAR</a>, 2025</li>
+<li>4K Stamatas G. N. et al, "Minoxidil topical foam in men with androgenetic alopecia: signaling pathway analysis". <a href="https://www.tandfonline.com/doi/10.1080/15384101.2017.1327492">Cell Cycle</a>, 2017</li>
+<li>4L Jin K. et al, "A Microcirculatory Theory of Aging". <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6538209">Aging &amp; Disease</a>, 2019</li>
+<li>4M Bentov I., Reed M. J., "The effect of aging on the cutaneous microvasculature". <a href="https://www.sciencedirect.com/science/article/abs/pii/S0026286215000382">Microvascular Research</a>, 2019</li>
+</ul>
+</li>
+<li><strong>5 Sensorial and Hormonal Pathways:</strong>
+<ul>
+<li>5A Park S., "Hair Follicle Morphogenesis During Embryogenesis, Neogenesis, and Organogenesis". <a href="https://www.frontiersin.org/articles/10.3389/fcell.2022.933370/full">Cell Dev Biol</a>, 2022</li>
+<li>5B Lasisi T. et al, "Human scalp hair as a thermoregulatory adaptation". <a href="https://www.pnas.org/doi/10.1073/pnas.2301760120">PNAS</a>, 2023</li>
+<li>5C Sapolsky R., "Testosterone doesn't make you aggressive..." <a href="https://youtube.com/shorts/sbgmUvV_qpE">YouTube</a></li>
+<li>5D Tanimura S. et al, "Hair Follicle Stem Cells Provide a Functional Niche for Melanocyte Stem Cells". <a href="https://www.cell.com/cell-stem-cell/fulltext/S1934-5909(10)00651-X">Cell Stem Cell</a>, 2011</li>
+<li>5E Kiso M. et al, "Sox21 disruption causes cyclic alopecia in mice". <a href="https://www.pnas.org/doi/10.1073/pnas.0808324106">PNAS</a>, 2009</li>
+<li>5I Lu C. et al, "PRP-derived exosomes stimulate hair follicle growth via Wnt/β-Catenin". <a href="https://www.sciencedirect.com/science/article/pii/S2352320425000793">Regenerative Therapy</a>, 2025</li>
+<li>5J Burma N. E., Ramien M. L., "Cutaneous and Gut Dysbiosis in Alopecia Areata". <a href="https://www.jidinnovations.org/article/S2667-0267(25)00019-0/fulltext">JID Innovations</a>, 2025</li>
+<li>5K Antoniou-Tsigkos A., "Adrenal Androgens". <a href="https://www.ncbi.nlm.nih.gov/books/NBK278929/">Endotext</a>, 2019</li>
+</ul>
+</li>
+<li><strong>6 Neural Pain &amp; Terrain Signaling:</strong>
+<ul>
+<li>6A Nelson-Maney N. P. et al, "Meningeal lymphatic CGRP signaling and migraine". <a href="https://www.jci.org/articles/view/175616">JCI</a>, 2024</li>
+<li>6B Kim D. et al, "Aging and injury drive neuronal senescence in the dorsal root ganglia". <a href="https://www.nature.com/articles/s41593-025-01954-x">Nat Neurosci</a>, 2025</li>
+<li>6C Kinoshita F. L. et al, "Synaptic dynamics during the sleep–wake cycle". <a href="https://neurosciencenews.com/sleep-synaptic-learning-29365/">PLOS Biology</a>, 2025</li>
+<li>6E Meng H., "Trace Elements and Atherosclerosis Diagnosis". <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11270404/">RCM</a>, 2023</li>
+<li>6F "Physio-metabolic method of treating androgenic alopecia. Cold receptors. The relationship between DHT, cold receptors, minoxidil and antiandrogens.". <a href="https://www.reddit.com/r/HairlossResearch/comments/1h81bat/physiometabolic_method_of_treating_androgenic/">discussion on Reddit</a>, 2024</li>
+</ul>
+</li>
+<li><strong>7 Fascial &amp; Vascular Compression:</strong>
+<ul>
+<li>7A Hauser R., "Forward head posture symptoms and complications". <a href="https://caringmedical.com/prolotherapy-news/forward-head-posture-symptoms-and-complications-caring-medical-fort-myers/">Caring Medical</a></li>
+<li>7B Schleip R. et al, "The fascial network and pain". <a href="https://www.fasciaresearch.de/publications/WCLPP_Schleip2010.pdf">7th IWC</a>, 2010</li>
+<li>7C Lin L. et al, "High-frequency ultrasonography of the scalp in AGA". <a href="https://onlinelibrary.wiley.com/doi/10.1111/srt.13863">SR&amp;T;</a>, 2024</li>
+<li>7D Tabataiei M. R. et al, "Sonographic comparison of subcutaneous fat layer thickness in the scalp area in patients with androgenetic alopecia compared to healthy individuals: Cross-sectional". <a href="https://onlinelibrary.wiley.com/doi/10.1111/srt.13837">SR&amp;T;</a>, 2024</li>
+<li>7F Sadgrove N. J. et al, "The 'bald' phenotype and western diet". <a href="https://www.sciencedirect.com/science/article/pii/S0924224421004362">TFS&amp;T;</a>, 2021</li>
+</ul>
+</li>
+<li><strong>8 Demographics &amp; AR Pathways:</strong>
+<ul>
+<li>8B Dubey S., "Ethnicity And Hair Loss Patterns". <a href="https://www.austinhairclinic.com/hair-loss-blog/ethnicity-and-hair-loss-patterns/">Austin Hair Clinic</a>, 2022</li>
+<li>8C UGraft, "Hair Transplants for African American Patients". <a href="https://ugraft.com/achieve-the-best-success-rates-for-african-american-hair-transplants/">UGraft</a>, 2021</li>
+<li>8D Sanusi U. et al, "FUE in African Descent: A Skin-Responsive Technique". <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10521773">Dermatologic Surgery</a>, 2023</li>
+<li>8E Taylor S. C., "Skin of color: biology, structure, implications". <a href="https://www.jaad.org/article/S0190-9622(02)32474-5/fulltext">JAAD</a>, 2002</li>
+<li>8F Fu D. et al, "DHT-induced hair regrowth inhibition via AR activation". <a href="https://www.sciencedirect.com/science/article/pii/S0753332221000329">Biomed Pharmacother</a>, 2021</li>
+<li>8G Li K. et al, "AR/miR-221/IGF-1 pathway in AGA". <a href="https://www.ijbs.com/v19p3307.pdf">Int J Biol Sci</a>, 2023</li>
+<li>8H Hatanaka T. et al, "Gene expression in follicles: dutasteride and finasteride". <a href="https://journals.lww.com/smj/fulltext/2022/09000/change_in_hair_growth_related_gene_expression.12.aspx">SMJ</a>, 2022</li>
+<li>8I Lin Y. S. et al, "Multidisciplinary approach to hair treatment". <a href="https://onlinelibrary.wiley.com/doi/10.1111/exd.13898">Exp Dermatol</a>, 2019</li>
+<li>8J Li J. et al, "Gsdma3 required for follicle differentiation in mice". <a href="#">B&amp;B; RC</a>, 2010</li>
+<li>8K Kaufman K. D. et al., "Finasteride in treatment of AGA". <a href="https://www.jaad.org/article/S0190-9622(98)70007-6">JAAD</a>, 1998</li>
+<li>8L Williams R. et al., "Getting under the skin of hair aging: the impact of the hair follicle environment". <a href="https://onlinelibrary.wiley.com/doi/10.1111/exd.14109">Experimental Dermatology</a>, 2020</li>
+</ul>
+</li>
+<li><strong>9 Mechanotransduction &amp; Massage Physiology:</strong>
+<ul>
+<li>9A Bordoni B., Escher A., "Fascial Manual Medicine: The Concept of Fascial Continuum". <a href="https://assets.cureus.com/uploads/review_article/pdf/357620/20250412-761816-lkvvo1.pdf">Cureus</a>, 2025</li>
+<li>9B Morhenn V. et al, "Massage increases oxytocin and reduces ACTH". <a href="https://pubmed.ncbi.nlm.nih.gov/23251939/">PubMed</a>, 2012</li>
+<li>9C Pathak M. M. et al, "Piezo1 channels in neural stem cells". <a href="https://www.pnas.org/doi/10.1073/pnas.1409802111">PNAS</a>, 2014</li>
+<li>9D Abraira V. E., Ginty D. D., "Sensory neurons of touch". <a href="https://www.cell.com/neuron/fulltext/S0896-6273(13)00710-1">Neuron</a>, 2013</li>
+<li>9E Gaunitz W. E., "On calcification". <a href="https://www.youtube.com/watch?v=XpkSyaO6ymc">YouTube</a>, 2024</li>
+<li>9F Wang J. et al, "PIEZO1-mediated signaling in follicle stem cells". <a href="https://www.science.org/doi/10.1126/sciadv.adt2771">Cell Biol</a>, 2025</li>
+<li>9G "Hair Loss: Are The Real Underlying Causes Androgenetic?" <a href="https://tmdocclusion.com/home/connection-to-other-diseases-and-syndromes/hair-loss">TMD - occlusion</a></li>
+<li>9H "Discoveries of receptors for temperature and touch" <a href="https://www.nobelprize.org/prizes/medicine/2021/advanced-information/">Nobelforsamlingen</a>, 2021</li>
+</ul>
+</li>
+</ul> </div>
+</div>
+<footer class="footer-banner">
+<img alt="mushfiche" src="assets/fermacarte.png"/>
+<div class="footer-links">
+<div><a href="https://microchippini.xyz/" rel="noopener noreferrer" target="_blank">meet us elsewhere</a></div>
+<div><a href="https://web3.bio/sickoshammock.eth" rel="noopener noreferrer" target="_blank">we can't refuse donations</a></div>
+</div>
+</footer>
+</body></html>

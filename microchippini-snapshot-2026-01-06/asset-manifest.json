@@ -1,0 +1,57 @@
+[
+  {
+    "path": "assets/chainsaw6.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw6.png",
+    "sha256": "d81a6bfc7899c1f829b6249cc7054f4de53dd9eee146a65908afb4178bf2fefd"
+  },
+  {
+    "path": "assets/chainsaw1.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw1.png",
+    "sha256": "669ce655dcb6dd1157fa49c19c504a7d4bc452d26adc876be82bd5f627d1ceff"
+  },
+  {
+    "path": "assets/chainsaw2.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw2.png",
+    "sha256": "d02a8121f9e1bc6ad8a56003a6f361776ad9382742960d0b8b3d3ccf5970164a"
+  },
+  {
+    "path": "assets/chainsaw7.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw7.png",
+    "sha256": "93101cf3050083a84a621711323594ec72a62b4e946a1d6e0a9c1217e3ef2d62"
+  },
+  {
+    "path": "assets/chainsaw3.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw3.png",
+    "sha256": "ebf685a10114b9d78dd6bcbff166ddefc91fff532ecda0fc1bc572bc849014f0"
+  },
+  {
+    "path": "assets/chainsaw8.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw8.png",
+    "sha256": "b3aab25d30a5a97e2a3118e70a94b8e9e318b74162cb8d94cba6038d2f291cdd"
+  },
+  {
+    "path": "assets/chainsaw5.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw5.png",
+    "sha256": "e7c50a3fbbbfb398b24863a53c4caa7214029fcf7d4ab4d0e783deb01b0d010d"
+  },
+  {
+    "path": "assets/chainsaw4.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw4.png",
+    "sha256": "a57aa45f034c92a2a2e80b9a8f5873c91a0953e676103b76fcb6bafb8e7e0a79"
+  },
+  {
+    "path": "assets/chainsaw13.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/chainsaw13.png",
+    "sha256": "d54ea4a60d339800813d8571239d341013564d62ead42eef16b89db1a4fecb50"
+  },
+  {
+    "path": "assets/fermacarte.png",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/fermacarte.png",
+    "sha256": "7b82f5157f8f3b139acee8fe1264a1836f5f5f231c5d7d3db44e2ef3c1e8105a"
+  },
+  {
+    "path": "base/playlist-merged.mp3",
+    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/base/playlist-merged.mp3",
+    "sha256": "441993c704c3670c2b08f96245f099c2aa5abe564da4c4956bfb25ed0f1fb6b1"
+  }
+]
