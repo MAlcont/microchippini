@@ -48,10 +48,5 @@
     "path": "assets/fermacarte.png",
     "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/fermacarte.png",
     "sha256": "7b82f5157f8f3b139acee8fe1264a1836f5f5f231c5d7d3db44e2ef3c1e8105a"
-  },
-  {
-    "path": "base/playlist-merged.mp3",
-    "source": "microchippini/microchippini_xyz/microchippini_xyz/articles/arblightntwo/base/playlist-merged.mp3",
-    "sha256": "441993c704c3670c2b08f96245f099c2aa5abe564da4c4956bfb25ed0f1fb6b1"
   }
 ]
