@@ -247,6 +247,38 @@ a {
 <style>/* Minimal responsive fallback: original external stylesheet is unavailable. */
 img,iframe{max-width:100%;} .section{overflow-wrap:break-word;} .sidebar{overflow-wrap:anywhere;} .section table{display:block;overflow-x:auto;} .distributed-text img{object-fit:contain;}
 @media(max-width:760px){.content-wrapper{display:block}.text-section{width:100%;padding:1rem}.sidebar{position:static;height:auto;max-width:none;width:100%;padding:1rem;border-left:0;border-top:1px solid #ccc}.mini-audio-wrap,.snowflake{position:static;transform:none;margin:.25rem auto}.offset-heading{margin-top:2rem}.image-float-wrap{max-width:45%}.distributed-text{flex-direction:column;gap:1rem}.footer-links{flex-wrap:wrap;gap:.5rem;padding:0 1rem}}
+
+  /* Keep the article link level with the title and clear of the floated cover. */
+  .manifesto-heading {
+    display: grid;
+    grid-template-columns: minmax(8rem, 23%) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    margin: 6rem 0 2rem;
+  }
+  .manifesto-heading .offset-heading {
+    margin: 0;
+    line-height: 1.2;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .lattice-link {
+    justify-self: start;
+    font-size: .92rem;
+    line-height: 1.35;
+    text-wrap: balance;
+    text-underline-offset: .15em;
+  }
+  .lattice-link span { display: block; font-style: italic; }
+  .lattice-link:hover, .lattice-link:focus-visible { text-decoration: underline; }
+  @media (max-width: 960px) {
+    .manifesto-heading { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .lattice-link span { display: inline; }
+  }
+  @media (max-width: 760px) {
+    .manifesto-heading { margin-top: 1rem; }
+    .manifesto-heading .offset-heading { font-size: clamp(1.25rem, 5.4vw, 2rem); }
+  }
 </style></head>
 <body>
 
@@ -268,7 +300,10 @@ img,iframe{max-width:100%;} .section{overflow-wrap:break-word;} .sidebar{overflo
 <img alt="" src="assets/chainsaw6.png"/>
 <span class="caption" style="font-size: 0.8em">Han B.-C., "The burnout society". Stanford Briefs, 2015. Cover by <a href="https://www.4eyesdesign.com/">4eyesdesign</a></span>
 </span>
-<h1 class="offset-heading">a manifesto on (neuro)endocrinology</h1>
+<header class="manifesto-heading">
+  <a class="lattice-link" href="intelligence-is-a-lattice.html">Intelligence is a Lattice — <span>Brain Topology and Calculators</span></a>
+  <h1 class="offset-heading">a manifesto on (neuro)endocrinology</h1>
+</header>
 <div class="section">
 <h2>Introduction</h2>
 <p>
